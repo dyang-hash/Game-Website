@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="#top" aria-label="Game Center home">
+        <span class="brand-mark">GC</span>
+        <span>Game Center</span>
+      </a>
+      <div class="nav-links" aria-label="Primary navigation">
+        <a href="#games">Games</a>
+        <a href="#play">Play</a>
+        <a href="#more">More</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Quick games. Big smiles.</p>
+        <h1 id="hero-title">Game Center</h1>
+        <p>Play simple, cheerful games that are easy to jump into and fun to replay.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#play">Start Playing</a>
+          <a class="button secondary" href="#games">Browse Games</a>
+        </div>
+      </div>
+
+      <div class="hero-board" aria-label="Decorative game tiles">
+        <span class="tile mine">&starf;</span>
+        <span class="tile snake">&bull;</span>
+        <span class="tile connect">4</span>
+        <span class="tile tic">X</span>
+        <span class="tile puzzle">?</span>
+        <span class="tile star">&loz;</span>
+      </div>
+    </section>
+
+    <section class="game-strip" id="games" aria-label="Featured games">
+      <article>
+        <strong>Minesweeper</strong>
+        <span>Find safe spaces and flag hidden mines.</span>
+      </article>
+      <article>
+        <strong>Snake</strong>
+        <span>Collect snacks and grow without crashing.</span>
+      </article>
+      <article>
+        <strong>Connect 4</strong>
+        <span>Drop pieces and line up four in a row.</span>
+      </article>
+      <article>
+        <strong>Tic-Tac-Toe</strong>
+        <span>A fast classic for two players.</span>
+      </article>
+    </section>
+
+    <section class="play-zone" id="play" aria-labelledby="play-title">
+      <div class="section-heading">
+        <p class="eyebrow">Pick a game</p>
+        <h2 id="play-title">Playable favorites</h2>
+      </div>
+
+      <div class="game-tabs" role="tablist" aria-label="Game selector">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-game="snake">Snake</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-game="minesweeper">Minesweeper</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-game="connect4">Connect 4</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-game="tictactoe">Tic-Tac-Toe</button>
+      </div>
+
+      <div class="game-stage">
+        <section class="game-panel is-active" data-panel="snake" aria-label="Snake game">
+          <div class="game-info">
+            <h3>Snake</h3>
+            <p>Use arrow keys or the direction buttons. Eat fruit, avoid walls, and do not bump into yourself.</p>
+            <div class="score-row">
+              <span>Score: <strong id="snake-score">0</strong></span>
+              <button class="small-button" id="snake-reset" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="snake-wrap">
+            <canvas id="snake-board" width="360" height="360" aria-label="Snake board"></canvas>
+            <div class="direction-pad" aria-label="Snake direction controls">
+              <button type="button" data-dir="up" aria-label="Move up">U</button>
+              <button type="button" data-dir="left" aria-label="Move left">L</button>
+              <button type="button" data-dir="down" aria-label="Move down">D</button>
+              <button type="button" data-dir="right" aria-label="Move right">R</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="game-panel" data-panel="minesweeper" aria-label="Minesweeper game">
+          <div class="game-info">
+            <h3>Minesweeper</h3>
+            <p>Open every safe tile. Right-click or long-press to flag a tile you think hides a mine.</p>
+            <div class="score-row">
+              <span id="mine-status">Mines: 10</span>
+              <button class="small-button" id="mine-reset" type="button">New Board</button>
+            </div>
+          </div>
+          <div class="mine-board" id="mine-board" aria-label="Minesweeper board"></div>
+        </section>
+
+        <section class="game-panel" data-panel="connect4" aria-label="Connect 4 game">
+          <div class="game-info">
+            <h3>Connect 4</h3>
+            <p>Take turns dropping pieces. First player to connect four wins.</p>
+            <div class="score-row">
+              <span id="connect-status">Red's turn</span>
+              <button class="small-button" id="connect-reset" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="connect-board" id="connect-board" aria-label="Connect 4 board"></div>
+        </section>
+
+        <section class="game-panel" data-panel="tictactoe" aria-label="Tic-Tac-Toe game">
+          <div class="game-info">
+            <h3>Tic-Tac-Toe</h3>
+            <p>Two players share the same board. Get three marks in a row to win.</p>
+            <div class="score-row">
+              <span id="tic-status">X's turn</span>
+              <button class="small-button" id="tic-reset" type="button">Reset</button>
+            </div>
+          </div>
+          <div class="tic-board" id="tic-board" aria-label="Tic-Tac-Toe board"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="more-games" id="more" aria-labelledby="more-title">
+      <div class="section-heading">
+        <p class="eyebrow">Coming next</p>
+        <h2 id="more-title">Many more games</h2>
+      </div>
+      <div class="more-grid">
+        <span>Memory Match</span>
+        <span>Word Pop</span>
+        <span>Color Stack</span>
+        <span>Sudoku Mini</span>
+        <span>Bubble Jump</span>
+        <span>Number Dash</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for quick breaks, friendly challenges, and simple fun.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
